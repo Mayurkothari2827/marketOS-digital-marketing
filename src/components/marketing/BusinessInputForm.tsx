@@ -8,11 +8,15 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import { StudioArtwork } from './StudioArtwork';
+import { WhyChooseUsSection } from './WhyChooseUsSection';
+import { PricingSection } from '../pricing/PricingSection';
 import { BusinessInput } from '../../types/marketingPlan';
 
 interface BusinessInputFormProps {
   onGenerate: (input: BusinessInput) => void;
   isGenerating: boolean;
+  onOpenSettings?: () => void;
+  onSubscriptionActivated?: () => void;
 }
 
 const POPULAR_CATEGORIES = [
@@ -33,6 +37,8 @@ const POPULAR_CATEGORIES = [
 export const BusinessInputForm: React.FC<BusinessInputFormProps> = ({
   onGenerate,
   isGenerating,
+  onOpenSettings,
+  onSubscriptionActivated,
 }) => {
   const [businessName, setBusinessName] = useState('');
   const [category, setCategory] = useState(POPULAR_CATEGORIES[0]);
@@ -394,6 +400,17 @@ export const BusinessInputForm: React.FC<BusinessInputFormProps> = ({
         </div>
       </form>
       </section>
+
+      <WhyChooseUsSection
+        onExplorePricing={() => {
+          document.getElementById('pricing-plans')?.scrollIntoView({ behavior: 'smooth' });
+        }}
+      />
+
+      <PricingSection
+        onOpenSettings={onOpenSettings}
+        onSubscriptionActivated={onSubscriptionActivated}
+      />
     </div>
   );
 };

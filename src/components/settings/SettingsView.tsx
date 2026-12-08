@@ -13,8 +13,11 @@ import { clientStore } from '../../services/storage/clientStore';
 import { campaignStore } from '../../services/storage/campaignStore';
 import { historyStore } from '../../services/storage/historyStore';
 import { AIProviderConfig } from '../../types';
+import { refreshSupabaseClient } from '../../services/supabase/client';
+import { useAuth } from '../../contexts/AuthContext';
 
 export const SettingsView: React.FC = () => {
+  const { refreshAccount, supabaseReady } = useAuth();
   const [config, setConfig] = useState<AIProviderConfig>(aiManager.getConfig());
   const [saved, setSaved] = useState(false);
   const [showSqlSchema, setShowSqlSchema] = useState(false);
@@ -22,16 +25,26 @@ export const SettingsView: React.FC = () => {
 
   // Supabase configuration
   const [supabaseUrl, setSupabaseUrl] = useState(
-    localStorage.getItem('marketos_supabase_url') || ''
+    localStorage.getItem('marketos_supabase_url') || import.meta.env.VITE_SUPABASE_URL || ''
   );
   const [supabaseKey, setSupabaseKey] = useState(
-    localStorage.getItem('marketos_supabase_key') || ''
+    localStorage.getItem('marketos_supabase_key') || import.meta.env.VITE_SUPABASE_ANON_KEY || ''
   );
 
-  const handleSave = () => {
+  const handleSave = async () => {
     aiManager.setConfig(config);
-    if (supabaseUrl) localStorage.setItem('marketos_supabase_url', supabaseUrl);
-    if (supabaseKey) localStorage.setItem('marketos_supabase_key', supabaseKey);
+    if (supabaseUrl.trim()) {
+      localStorage.setItem('marketos_supabase_url', supabaseUrl.trim());
+    } else {
+      localStorage.removeItem('marketos_supabase_url');
+    }
+    if (supabaseKey.trim()) {
+      localStorage.setItem('marketos_supabase_key', supabaseKey.trim());
+    } else {
+      localStorage.removeItem('marketos_supabase_key');
+    }
+    refreshSupabaseClient();
+    await refreshAccount();
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   };
@@ -47,97 +60,12 @@ export const SettingsView: React.FC = () => {
     }
   };
 
-  const sqlSchemaCode = `-- ==========================================
--- MarketOS: Local Business Marketing OS PostgreSQL Schema
--- ==========================================
-
-CREATE TABLE IF NOT EXISTS clients (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    business_name TEXT NOT NULL,
-    category TEXT NOT NULL,
-    sub_category TEXT,
-    city TEXT NOT NULL,
-    state TEXT,
-    phone TEXT,
-    whatsapp TEXT NOT NULL,
-    website TEXT,
-    instagram TEXT,
-    facebook TEXT,
-    address TEXT,
-    logo_url TEXT,
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS products (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    client_id UUID REFERENCES clients(id) ON DELETE CASCADE,
-    name TEXT NOT NULL,
-    category TEXT,
-    price NUMERIC NOT NULL,
-    discount_percent INT DEFAULT 0,
-    features TEXT[],
-    brands TEXT[],
-    image_url TEXT,
-    in_stock BOOLEAN DEFAULT TRUE,
-    featured BOOLEAN DEFAULT FALSE
-);
-
-CREATE TABLE IF NOT EXISTS brand_kits (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    client_id UUID UNIQUE REFERENCES clients(id) ON DELETE CASCADE,
-    primary_color TEXT DEFAULT '#111111',
-    secondary_color TEXT DEFAULT '#666666',
-    accent_color TEXT DEFAULT '#f59e0b',
-    font_heading TEXT DEFAULT 'Plus Jakarta Sans',
-    font_body TEXT DEFAULT 'Plus Jakarta Sans',
-    brand_tone TEXT DEFAULT 'friendly',
-    tagline TEXT,
-    visual_style TEXT
-);
-
-CREATE TABLE IF NOT EXISTS campaigns (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    client_id UUID REFERENCES clients(id) ON DELETE CASCADE,
-    name TEXT NOT NULL,
-    campaign_type TEXT NOT NULL,
-    objective TEXT,
-    target_audience TEXT,
-    core_message TEXT,
-    offer TEXT,
-    duration TEXT,
-    status TEXT DEFAULT 'Ready',
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS content_assets (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    campaign_id UUID REFERENCES campaigns(id) ON DELETE CASCADE,
-    client_id UUID REFERENCES clients(id) ON DELETE CASCADE,
-    platform TEXT NOT NULL,
-    content_type TEXT NOT NULL,
-    headline TEXT,
-    primary_copy TEXT,
-    caption TEXT,
-    cta TEXT,
-    hashtags TEXT[],
-    visual_direction TEXT,
-    status TEXT DEFAULT 'Draft',
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS ai_memory (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    client_id UUID REFERENCES clients(id) ON DELETE CASCADE,
-    successful_content JSONB,
-    failed_content JSONB,
-    customer_insights TEXT[],
-    campaign_history TEXT[],
-    brand_preferences TEXT[]
-);`;
+  const cliSetupCommands = `supabase db push
+supabase secrets set RAZORPAY_KEY_ID=rzp_live_xxx RAZORPAY_KEY_SECRET=xxx RAZORPAY_WEBHOOK_SECRET=xxx CRON_SECRET=xxx
+supabase functions deploy razorpay-create-order razorpay-verify-payment razorpay-webhook razorpay-cancel-subscription meta-connect run-festival-automation admin-manage`;
 
   const copySql = () => {
-    navigator.clipboard.writeText(sqlSchemaCode);
+    navigator.clipboard.writeText(cliSetupCommands);
     setCopiedSql(true);
     setTimeout(() => setCopiedSql(false), 2000);
   };
@@ -266,8 +194,15 @@ CREATE TABLE IF NOT EXISTS ai_memory (
           <div className="flex items-center gap-2">
             <Database className="w-4 h-4 text-[#111111]" />
             <h3 className="text-sm font-bold text-[#111111] uppercase tracking-wider">
-              Supabase PostgreSQL Database Connector
+              Supabase PostgreSQL Database & Auth Connector
             </h3>
+            <span
+              className={`text-[10px] font-bold px-2 py-0.5 uppercase ${
+                supabaseReady ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+              }`}
+            >
+              {supabaseReady ? 'Connected' : 'Not Configured'}
+            </span>
           </div>
           <button
             onClick={() => setShowSqlSchema(!showSqlSchema)}
@@ -302,21 +237,28 @@ CREATE TABLE IF NOT EXISTS ai_memory (
         </div>
 
         {showSqlSchema && (
-          <div className="p-4 bg-[#F7F7F7] rounded-xl border border-[#E5E5E5] space-y-2">
-            <div className="flex items-center justify-between">
+          <div className="p-4 bg-[#F7F7F7] rounded-xl border border-[#E5E5E5] space-y-3">
+            <div className="text-[11px] text-[#666666] space-y-1">
+              <div className="font-semibold text-[#111111]">Production Supabase Setup Checklist:</div>
+              <div>1. Enable <strong>Google Provider</strong> in Supabase Dashboard → Authentication → Providers.</div>
+              <div>2. Run <code>supabase/migrations/001_marketos_full_schema.sql</code> in Supabase SQL Editor.</div>
+              <div>3. Deploy Edge Functions &amp; set secrets: <code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, <code>RAZORPAY_WEBHOOK_SECRET</code>, <code>CRON_SECRET</code>, <code>META_APP_ID</code>, <code>META_APP_SECRET</code>.</div>
+              <div>4. Schedule hourly automation using <code>supabase/migrations/002_cron_schedule.sql</code>.</div>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-[#E5E5E5]">
               <span className="text-[10px] font-mono uppercase text-[#999999]">
-                PostgreSQL Schema Definition (Ready to paste in Supabase SQL Editor)
+                CLI Deployment Reference
               </span>
               <button
                 onClick={copySql}
                 className="text-xs text-[#111111] hover:underline flex items-center gap-1 font-semibold"
               >
                 {copiedSql ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedSql ? 'Copied' : 'Copy SQL'}</span>
+                <span>{copiedSql ? 'Copied' : 'Copy CLI Commands'}</span>
               </button>
             </div>
             <pre className="p-3 bg-white rounded-lg text-[#111111] font-mono text-[10px] overflow-x-auto max-h-56 leading-relaxed border border-[#E5E5E5]">
-              {sqlSchemaCode}
+              {cliSetupCommands}
             </pre>
           </div>
         )}
