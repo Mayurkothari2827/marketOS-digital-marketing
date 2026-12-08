@@ -1044,56 +1044,97 @@ export const AutomationDashboard: React.FC<AutomationDashboardProps> = ({
                   No Razorpay payment transactions recorded for this account yet.
                 </p>
               ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs border-collapse">
-                    <thead>
-                      <tr className="border-b border-[#dcd9cd] text-[10px] uppercase text-[#626455]">
-                        <th className="py-2 pr-3">Date</th>
-                        <th className="py-2 pr-3">Order / Payment ID</th>
-                        <th className="py-2 pr-3">Amount</th>
-                        <th className="py-2 pr-3">Method</th>
-                        <th className="py-2">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#dcd9cd]">
-                      {transactions.map((tx) => (
-                        <tr key={tx.id}>
-                          <td className="py-2.5 pr-3 whitespace-nowrap">
-                            {new Date(tx.created_at).toLocaleDateString()}
-                          </td>
-                          <td className="py-2.5 pr-3 font-mono text-[11px]">
-                            <div>{tx.razorpay_order_id}</div>
-                            {tx.razorpay_payment_id && (
-                              <div className="text-[#626455]">{tx.razorpay_payment_id}</div>
-                            )}
-                          </td>
-                          <td className="py-2.5 pr-3 font-semibold">
+                <>
+                  {/* Mobile stacked payment cards */}
+                  <div className="space-y-3 sm:hidden">
+                    {transactions.map((tx) => (
+                      <div
+                        key={tx.id}
+                        className="p-3.5 bg-[#f7f4eb] border border-[#dcd9cd] space-y-1.5 text-xs"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <strong className="text-sm text-[#25291f]">
                             ₹{(tx.amount_paise / 100).toLocaleString('en-IN')}
-                          </td>
-                          <td className="py-2.5 pr-3 uppercase text-[11px]">{tx.method || '—'}</td>
-                          <td className="py-2.5">
-                            <span
-                              className={`text-[10px] font-bold uppercase px-2 py-0.5 ${
-                                tx.status === 'captured'
-                                  ? 'bg-[#344938] text-white'
-                                  : tx.status === 'failed'
-                                  ? 'bg-[#db583b] text-white'
-                                  : 'bg-[#eeeade] text-[#626455]'
-                              }`}
-                            >
-                              {tx.status}
-                            </span>
-                            {tx.failure_reason && (
-                              <div className="text-[10px] text-[#db583b] mt-0.5">
-                                {tx.failure_reason}
-                              </div>
-                            )}
-                          </td>
+                          </strong>
+                          <span
+                            className={`text-[10px] font-bold uppercase px-2 py-0.5 ${
+                              tx.status === 'captured'
+                                ? 'bg-[#344938] text-white'
+                                : tx.status === 'failed'
+                                ? 'bg-[#db583b] text-white'
+                                : 'bg-[#eeeade] text-[#626455]'
+                            }`}
+                          >
+                            {tx.status}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-[#626455] flex justify-between">
+                          <span>{new Date(tx.created_at).toLocaleDateString()}</span>
+                          <span className="uppercase">{tx.method || 'Razorpay'}</span>
+                        </div>
+                        <div className="font-mono text-[10px] text-[#626455] break-all">
+                          {tx.razorpay_order_id}
+                          {tx.razorpay_payment_id ? ` · ${tx.razorpay_payment_id}` : ''}
+                        </div>
+                        {tx.failure_reason && (
+                          <div className="text-[10px] text-[#db583b]">{tx.failure_reason}</div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Desktop table */}
+                  <div className="hidden sm:block overflow-x-auto">
+                    <table className="w-full text-left text-xs border-collapse">
+                      <thead>
+                        <tr className="border-b border-[#dcd9cd] text-[10px] uppercase text-[#626455]">
+                          <th className="py-2 pr-3">Date</th>
+                          <th className="py-2 pr-3">Order / Payment ID</th>
+                          <th className="py-2 pr-3">Amount</th>
+                          <th className="py-2 pr-3">Method</th>
+                          <th className="py-2">Status</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody className="divide-y divide-[#dcd9cd]">
+                        {transactions.map((tx) => (
+                          <tr key={tx.id}>
+                            <td className="py-2.5 pr-3 whitespace-nowrap">
+                              {new Date(tx.created_at).toLocaleDateString()}
+                            </td>
+                            <td className="py-2.5 pr-3 font-mono text-[11px]">
+                              <div>{tx.razorpay_order_id}</div>
+                              {tx.razorpay_payment_id && (
+                                <div className="text-[#626455]">{tx.razorpay_payment_id}</div>
+                              )}
+                            </td>
+                            <td className="py-2.5 pr-3 font-semibold">
+                              ₹{(tx.amount_paise / 100).toLocaleString('en-IN')}
+                            </td>
+                            <td className="py-2.5 pr-3 uppercase text-[11px]">{tx.method || '—'}</td>
+                            <td className="py-2.5">
+                              <span
+                                className={`text-[10px] font-bold uppercase px-2 py-0.5 ${
+                                  tx.status === 'captured'
+                                    ? 'bg-[#344938] text-white'
+                                    : tx.status === 'failed'
+                                    ? 'bg-[#db583b] text-white'
+                                    : 'bg-[#eeeade] text-[#626455]'
+                                }`}
+                              >
+                                {tx.status}
+                              </span>
+                              {tx.failure_reason && (
+                                <div className="text-[10px] text-[#db583b] mt-0.5">
+                                  {tx.failure_reason}
+                                </div>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
               )}
 
               {subscriptions.length > 0 && (

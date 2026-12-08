@@ -200,6 +200,63 @@ button { cursor: pointer; }
 .pricing-economics-strip { margin-top: 28px; padding: 16px 20px; background: #fffcf5; border: 1px solid #dcd9cd; font-size: 12px; color: #626455; line-height: 1.6; }
 
 @media (min-width: 1000px) { .brief-intro { position: sticky; top: 115px; align-self: start; } }
-@media (max-width: 900px) { .studio-page { padding: 0 25px; } .studio-hero { gap: 10px; padding-top: 45px; } .hero-copy h1 { font-size: 58px; } .brief-layout { gap: 30px; grid-template-columns: .8fr 1.2fr; } .brief-intro h2 { font-size: 36px; } .creative-form { padding: 22px; } .studio-ribbon { font-size: 8px; letter-spacing: 1px; } .why-choose-header { grid-template-columns: 1fr; gap: 22px; } .why-grid { grid-template-columns: repeat(2, 1fr); } .pricing-grid { grid-template-columns: 1fr; } .pricing-card.featured { transform: none; } }
-@media (max-width: 640px) { .studio-header > div { padding: 10px 16px; height: auto; } .studio-header nav { gap: 4px; } .studio-header nav button { padding: 7px 10px; font-size: 11px; } .studio-header button > div:nth-child(2) > div > span:first-child { font-size: 19px; } .studio-page { padding: 0 22px; } .studio-hero { grid-template-columns: 1fr; padding: 38px 0 26px; } .hero-copy h1 { font-size: 62px; letter-spacing: -3.5px; } .hero-copy > p { font-size: 14px; } .studio-artwork { width: 90%; max-width: 390px; margin: 12px auto 0; } .studio-ribbon { flex-wrap: wrap; justify-content: center; gap: 13px; padding: 17px 0; font-size: 8px; } .studio-ribbon span:last-child, .studio-ribbon span:nth-child(6) { display: none; } .brief-layout { grid-template-columns: 1fr; gap: 30px; padding: 38px 0 50px; } .brief-intro h2 { font-size: 42px; } .brief-intro h2 br { display: none; } .brief-intro h2 br::after { content: ' '; } .brief-intro h2 em { display: block; } .deliverable-list, .brief-stamp { display: none; } .creative-form { padding: 22px 18px; } .studio-footer { font-size: 10px; } .why-grid { grid-template-columns: 1fr; } .why-cta-bar { flex-direction: column; align-items: flex-start; padding: 20px; } .billing-toggle { width: 100%; justify-content: space-between; } .billing-tab { padding: 8px 10px; font-size: 11px; } }
+@media (max-width: 900px) {
+  .studio-page { padding: 0 24px; }
+  .studio-hero { gap: 18px; padding-top: 40px; }
+  .hero-copy h1 { font-size: 54px; }
+  .brief-layout { gap: 32px; grid-template-columns: .85fr 1.15fr; }
+  .brief-intro h2 { font-size: 36px; }
+  .creative-form { padding: 22px; }
+  .studio-ribbon { font-size: 8.5px; letter-spacing: 1px; }
+  .why-choose-header { grid-template-columns: 1fr; gap: 22px; }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-card.featured { transform: none; }
+}
+@media (max-width: 640px) {
+  .studio-header > div { padding: 10px 14px; height: auto; }
+  .studio-header nav { gap: 2px; justify-content: space-between; overflow-x: visible; }
+  .studio-header nav button { padding: 7px 6px; font-size: 11px; gap: 4px; }
+  .studio-header button > div:first-child { width: 34px; height: 34px; font-size: 23px; }
+  .studio-header button > div:nth-child(2) > div > span:first-child { font-size: 18px; }
+  .studio-page { padding: 0 16px; }
+  .studio-hero { grid-template-columns: 1fr; gap: 22px; padding: 26px 0 22px; }
+  .hero-copy h1 { font-size: clamp(44px, 11.5vw, 56px); letter-spacing: -2px; line-height: 1.05; margin: 16px 0 18px; }
+  .hero-last svg { bottom: -10px; }
+  .hero-copy > p { font-size: 14px; line-height: 1.7; margin: 18px 0 20px; }
+  .hero-cta { width: 100%; justify-content: space-between; padding: 15px 18px; font-size: 12px; }
+  .hero-note { margin-top: 16px; }
+  .studio-artwork { width: 100%; max-width: 340px; margin: 4px auto 0; transform: rotate(-1.5deg); }
+  .studio-ribbon { flex-wrap: wrap; justify-content: center; gap: 8px 12px; padding: 14px 0; font-size: 8.5px; letter-spacing: 1px; }
+  .studio-ribbon span:nth-child(even) { font-size: 16px; }
+  .brief-layout { grid-template-columns: 1fr; gap: 24px; padding: 34px 0 46px; }
+  .brief-intro h2 { font-size: clamp(32px, 9vw, 40px); letter-spacing: -1.2px; margin: 14px 0 12px; }
+  .brief-intro h2 br { display: none; }
+  .brief-intro h2 em { display: inline; }
+  .deliverable-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
+  .deliverable-list > div { flex-direction: column; gap: 4px; border-top: 2px solid #dcd9cd; padding: 10px 0 0; }
+  .deliverable-list > div > span { font-size: 14px; }
+  .deliverable-list strong { font-size: 11px; line-height: 1.3; }
+  .deliverable-list p { font-size: 10px; line-height: 1.4; }
+  .brief-stamp { display: none; }
+  .creative-form { padding: 20px 16px; box-shadow: 4px 4px 0 #ece9de; }
+  .creative-form input:not([type=file]), .creative-form select, .creative-form textarea { font-size: 15px; padding: 11px 12px; }
+  .why-choose-section { padding: 46px 0 52px; }
+  .why-choose-header { margin-bottom: 28px; }
+  .why-choose-title { font-size: clamp(32px, 8.8vw, 40px); letter-spacing: -1.2px; margin-top: 12px; }
+  .why-grid { grid-template-columns: 1fr; gap: 14px; }
+  .why-card { padding: 20px 18px; box-shadow: 4px 4px 0 #ece9de; }
+  .why-cta-bar { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px 18px; margin-top: 28px; }
+  .pricing-section { padding: 46px 0 56px; }
+  .pricing-header { margin-bottom: 26px; gap: 20px; }
+  .pricing-title { font-size: clamp(32px, 8.8vw, 40px); letter-spacing: -1.2px; margin-top: 12px; }
+  .billing-toggle { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .billing-tab { flex-direction: column; justify-content: center; text-align: center; padding: 9px 6px; font-size: 11px; gap: 4px; }
+  .billing-badge { font-size: 8px; padding: 2px 5px; }
+  .pricing-grid { gap: 16px; }
+  .pricing-card { padding: 22px 18px; }
+  .pricing-card.featured { box-shadow: 5px 5px 0 #d8dccb; }
+  .pricing-amount .value { font-size: 34px; }
+  .studio-footer { font-size: 10px; padding: 20px 16px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

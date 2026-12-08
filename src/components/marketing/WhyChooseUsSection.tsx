@@ -7,6 +7,7 @@ import {
   IndianRupee,
   Repeat,
   Wand2,
+  ArrowRight,
 } from 'lucide-react';
 
 interface BenefitItem {
@@ -144,7 +145,8 @@ export const WhyChooseUsSection: React.FC<{ onExplorePricing?: () => void }> = (
             onClick={onExplorePricing}
             className="hero-cta shrink-0"
           >
-            View Subscription Plans
+            <span>View Subscription Plans</span>
+            <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       )}

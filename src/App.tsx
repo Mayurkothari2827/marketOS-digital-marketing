@@ -112,45 +112,47 @@ export function App() {
           </button>
 
           {/* Navigation Links */}
-          <nav className="order-3 md:order-2 w-full md:w-auto flex items-center gap-1 overflow-x-auto no-scrollbar pt-1 md:pt-0 border-t border-[#dcd9cd]/60 md:border-t-0">
+          <nav className="order-3 md:order-2 w-full md:w-auto flex items-center gap-1 pt-1.5 md:pt-0 border-t border-[#dcd9cd]/60 md:border-t-0">
             <button
               type="button"
               onClick={handleNewPlan}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all whitespace-nowrap ${
                 activeTab === 'new' || (activeTab === 'plan' && !currentPlan)
                   ? 'bg-[#111111] text-white shadow-xs'
                   : 'text-[#666666] hover:text-[#111111] hover:bg-[#F7F7F7]'
               }`}
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
               <span>New Plan</span>
             </button>
 
             {currentPlan && (
               <button
+                type="button"
                 onClick={() => setActiveTab('plan')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all whitespace-nowrap ${
                   activeTab === 'plan'
                     ? 'bg-[#111111] text-white shadow-xs'
                     : 'text-[#666666] hover:text-[#111111] hover:bg-[#F7F7F7]'
                 }`}
               >
-                <Layers className="w-3.5 h-3.5" />
-                <span className="truncate max-w-[110px]">
+                <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <span className="truncate max-w-[85px] sm:max-w-[110px]">
                   {currentPlan.businessInput.businessName}
                 </span>
               </button>
             )}
 
             <button
+              type="button"
               onClick={() => setActiveTab('automation')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all whitespace-nowrap ${
                 activeTab === 'automation'
                   ? 'bg-[#111111] text-white shadow-xs'
                   : 'text-[#666666] hover:text-[#111111] hover:bg-[#F7F7F7]'
               }`}
             >
-              <CalendarClock className="w-3.5 h-3.5" />
+              <CalendarClock className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
               <span>Automation</span>
               {activeSubscription?.status === 'active' && (
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" title="Active Subscription" />
@@ -158,26 +160,28 @@ export function App() {
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab('pricing')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all whitespace-nowrap ${
                 activeTab === 'pricing'
                   ? 'bg-[#111111] text-white shadow-xs'
                   : 'text-[#666666] hover:text-[#111111] hover:bg-[#F7F7F7]'
               }`}
             >
-              <CreditCard className="w-3.5 h-3.5" />
+              <CreditCard className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
               <span>Pricing</span>
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab('history')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all whitespace-nowrap ${
                 activeTab === 'history'
                   ? 'bg-[#111111] text-white shadow-xs'
                   : 'text-[#666666] hover:text-[#111111] hover:bg-[#F7F7F7]'
               }`}
             >
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
               <span>History</span>
               {historyCount > 0 && (
                 <span
@@ -194,21 +198,23 @@ export function App() {
 
             {profile?.role === 'admin' && (
               <button
+                type="button"
                 onClick={() => setActiveTab('admin')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all whitespace-nowrap ${
                   activeTab === 'admin'
                     ? 'bg-[#111111] text-white shadow-xs'
                     : 'text-[#db583b] hover:bg-[#F7F7F7]'
                 }`}
               >
-                <Shield className="w-3.5 h-3.5" />
+                <Shield className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                 <span>Admin</span>
               </button>
             )}
 
             <button
+              type="button"
               onClick={() => setActiveTab('settings')}
-              className={`p-2 rounded-xl text-xs transition-all shrink-0 ${
+              className={`p-1.5 sm:p-2 rounded-xl text-xs transition-all shrink-0 ${
                 activeTab === 'settings'
                   ? 'bg-[#111111] text-white shadow-xs'
                   : 'text-[#666666] hover:text-[#111111] hover:bg-[#F7F7F7]'
@@ -216,7 +222,7 @@ export function App() {
               title="Settings"
               aria-label="Settings"
             >
-              <Settings className="w-4 h-4" />
+              <Settings className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
           </nav>
 
@@ -258,7 +264,7 @@ export function App() {
               <button
                 type="button"
                 onClick={signInWithGoogle}
-                className="flex items-center gap-1.5 px-3 py-2 bg-[#2947b3] hover:bg-[#203991] text-white text-xs font-semibold whitespace-nowrap"
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-[#2947b3] hover:bg-[#203991] text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span>Google Sign In</span>
